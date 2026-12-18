@@ -1,45 +1,58 @@
 # API Testing Framework with Playwright and Cucumber
 
-This repository contains a scalable and reusable API testing framework built with Playwright and Cucumber. The framework emphasizes reusability, clarity, and maintainability, using features like hooks, reusable components, dynamic steps, and structured data input to streamline API testing.
+Framework de automação de testes de API construído com Playwright e Cucumber, com foco em reusabilidade, clareza e manutenibilidade.
 
-## Features
+## Tecnologias
 
-- **Token Management**: Centralized token generation and usage across tests for efficiency.
-- **Context Isolation**: New context creation for each test, enabling parallel execution.
-- **Dynamic Step Definitions**: Handle multiple HTTP methods within a single reusable step.
-- **Data Tables**: Structured input data for enhanced readability and easier maintenance.
-- **Reusable Components**: Common API interactions encapsulated in a reusable `ApiClient` class.
+- [Node.js](https://nodejs.org/) v18+
+- [Playwright](https://playwright.dev/) ^1.44.0
+- [@playwright/test](https://playwright.dev/docs/test-intro) ^1.44.0
+- [@cucumber/cucumber](https://github.com/cucumber/cucumber-js) ^10.3.2
+- [node-fetch](https://github.com/node-fetch/node-fetch) ^2.7.0
 
-## Installation
+## Funcionalidades
 
-1. Clone the repository:
-   ```
+- **Gerenciamento de Token**: geração centralizada e reutilização do token em todos os testes.
+- **Isolamento de Contexto**: novo contexto criado por teste, viabilizando execução paralela.
+- **Steps Dinâmicos**: suporte a múltiplos métodos HTTP em um único step reutilizável.
+- **Data Tables**: entrada de dados estruturada para maior legibilidade e manutenção.
+- **Componentes Reutilizáveis**: interações com a API encapsuladas na classe `ApiClient`.
+
+## Instalação
+
+1. Clone o repositório:
+   ```bash
    git clone https://github.com/your-username/api-testing-framework.git
    ```
-2. Navigate to the project directory:
-   ```
+2. Acesse o diretório do projeto:
+   ```bash
    cd api-testing-framework
    ```
-3. Install dependencies using Yarn:
+3. Instale as dependências:
+   ```bash
+   npm install
    ```
-   yarn install
-   ```
 
-## Usage
+## Uso
 
-- To run tests, use the following command:
-  ```
-  yarn test
-  ```
+Execute os testes com:
+```bash
+npm test
+```
 
-## File Structure
+## Estrutura de Arquivos
 
-- **src/features/**: Contains feature files and step definitions written in Gherkin syntax.
-- **src/step_definitions/**: Contains Cucumber step definitions.
-- **src/helpers/**: Utility functions like token generation.
-- **src/utils/**: Reusable classes like `ApiClient`.
+```
+src/
+├── features/          # Arquivos .feature escritos em Gherkin
+├── step_definitions/  # Step definitions do Cucumber
+├── helpers/           # Utilitários, como geração de token
+└── utils/             # Classes reutilizáveis, como ApiClient
+cucumber.js            # Configuração do Cucumber
+package.json
+```
 
-## Example
+## Exemplo
 
 ### Feature File
 
@@ -62,18 +75,12 @@ When('I send a {string} request to {string} with the following data:', async fun
 });
 ```
 
-## Customization
+## Customização
 
-Feel free to modify and extend the framework to fit your project's requirements. You can customize the `TokenManager`, add more methods to the `ApiClient`, and define additional step definitions as needed.
+- **`TokenManager`** (`src/helpers/tokenManager.js`): substitua o endpoint de simulação pelo endpoint real de autenticação da sua API.
+- **`ApiClient`** (`src/utils/apiClient.js`): adicione novos métodos HTTP conforme necessário (`put`, `patch`, `delete`).
+- **Steps** (`src/step_definitions/steps.js`): crie novos steps para cobrir outros cenários.
 
-## Contributing
+## Licença
 
-Contributions are welcome! Please open an issue or submit a pull request if you have any suggestions or improvements.
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-Happy Testing! 🚀
+Este projeto está licenciado sob a [MIT License](LICENSE).

@@ -4,3 +4,10 @@
 
 # --- Dependências de Pacotes ---
 node_modules/
+
+# --- Yarn (não utilizado) ---
+yarn.lock
+.yarn/
+
+# --- Resultados de Testes ---
+result/

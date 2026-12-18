@@ -4,12 +4,12 @@
   "description": "Projeto de automação de API com Playwright e Cucumber",
   "main": "index.js",
   "scripts": {
-    "test": "yarn cucumber-js"
+    "test": "npx cucumber-js > result/test-output.txt 2>&1"
   },
   "dependencies": {
-    "@cucumber/cucumber": "^8.x",
-    "playwright": "^1.x",
-    "@playwright/test": "^1.x",
-    "node-fetch": "^2.x"
+    "@cucumber/cucumber": "^10.3.2",
+    "@playwright/test": "^1.44.0",
+    "node-fetch": "^2.7.0",
+    "playwright": "^1.44.0"
   }
 }
